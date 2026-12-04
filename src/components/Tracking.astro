@@ -1,18 +1,19 @@
 ---
-// Tracking Pimpão — Meta Pixel + Advanced Matching + CAPI (via Worker) + Google Ads (gtag)
+// Tracking Pimpão — Meta Pixel + Advanced Matching + CAPI (via Worker) + Google Ads (gtag) + Microsoft Clarity
 // IDs vêm do .env (PUBLIC_*). Sem ID configurado, aquele lado fica desligado.
 // Valores públicos: o .env sobrescreve, mas há um padrão para o build de produção funcionar sem .env.
 const PIXEL_ID = import.meta.env.PUBLIC_META_PIXEL_ID || '24518690781131738'; // Meta Pixel / conjunto de dados
 const GA4_ID = import.meta.env.PUBLIC_GA4_ID || 'G-J1XEQ4376K'; // Google Analytics 4
 const GADS_ID = import.meta.env.PUBLIC_GADS_ID || ''; // ex.: AW-123456789
 const GADS_LEAD_LABEL = import.meta.env.PUBLIC_GADS_LEAD_LABEL || ''; // ex.: AbCdEfGhIj
+const CLARITY_ID = import.meta.env.PUBLIC_CLARITY_ID || 'zns47bn3lb'; // Microsoft Clarity (mapa de calor + gravações)
 const TRACK_ENDPOINT = import.meta.env.PUBLIC_TRACK_ENDPOINT || 'https://pimpao-tracking.adm-pimpaofestas.workers.dev/event';
 const CONTENT_NAME = 'Landing Pimpão Festas';
-const enabled = Boolean(PIXEL_ID || GADS_ID || GA4_ID);
+const enabled = Boolean(PIXEL_ID || GADS_ID || GA4_ID || CLARITY_ID);
 ---
 
 {enabled && (
-  <script is:inline define:vars={{ PIXEL_ID, GA4_ID, GADS_ID, GADS_LEAD_LABEL, TRACK_ENDPOINT, CONTENT_NAME }}>
+  <script is:inline define:vars={{ PIXEL_ID, CLARITY_ID, GA4_ID, GADS_ID, GADS_LEAD_LABEL, TRACK_ENDPOINT, CONTENT_NAME }}>
     (function () {
       'use strict';
 
@@ -104,6 +105,15 @@ const enabled = Boolean(PIXEL_ID || GADS_ID || GA4_ID);
         gtag('js', new Date());
         if (GA4_ID) gtag('config', GA4_ID);
         if (GADS_ID) gtag('config', GADS_ID, { allow_enhanced_conversions: true });
+      }
+
+      // ---------- Microsoft Clarity ----------
+      if (CLARITY_ID) {
+        (function (c, l, a, r, i, t, y) {
+          c[a] = c[a] || function () { (c[a].q = c[a].q || []).push(arguments); };
+          t = l.createElement(r); t.async = 1; t.src = 'https://www.clarity.ms/tag/' + i;
+          y = l.getElementsByTagName(r)[0]; y.parentNode.insertBefore(t, y);
+        })(window, document, 'clarity', 'script', CLARITY_ID);
       }
 
       // ---------- dispatcher: Pixel (browser) + Worker (CAPI) com o MESMO event_id ----------
