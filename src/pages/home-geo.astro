@@ -707,7 +707,7 @@ const ogImage = SITE + '/uploads/fundo-hero.webp';
     <div style="flex:1 1 320px;min-width:280px;">
       <span class="pill pill-teal">Solicite seu orçamento</span>
       <h2 class="h2 left">Fale com a Fê e a Mari!</h2>
-      <p class="lead left" style="margin-bottom:26px;">Garanta a sua data agora e comece a sonhar com a festa perfeita. Preencha os dados e enviaremos tudo direto no seu WhatsApp.</p>
+      <p class="lead left" style="margin-bottom:26px;">Garanta a sua data agora e comece a sonhar com a festa perfeita. Chame a gente no WhatsApp e receba o seu orçamento.</p>
       <div style="display:flex;flex-direction:column;gap:14px;">
         <a href={waLink} target="_blank" rel="noopener" class="orc-wa">
           <span class="orc-wa-ic"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3z"></path></svg></span>
@@ -720,48 +720,12 @@ const ogImage = SITE + '/uploads/fundo-hero.webp';
       </div>
     </div>
     <div style="flex:1 1 380px;min-width:300px;">
-      <form id="orcForm" data-wa={waNum} class="orc-form">
-        <div class="orc-fields">
-          <div style="grid-column:1/-1;">
-            <label class="lbl">Nome</label>
-            <input name="nome" type="text" placeholder="Seu nome" class="inp" />
-          </div>
-          <div>
-            <label class="lbl">Telefone</label>
-            <input name="telefone" type="tel" placeholder="(51) 9 9999-9999" class="inp" />
-          </div>
-          <div>
-            <label class="lbl">Data do evento</label>
-            <input name="data" type="date" class="inp" />
-          </div>
-          <div>
-            <label class="lbl">Tipo de festa</label>
-            <select name="tipo" class="inp">
-              <option value="">Selecione</option>
-              <option value="Aniversário infantil">Aniversário infantil</option>
-              <option value="Festa temática">Festa temática</option>
-              <option value="Chá de bebê / revelação">Chá de bebê / revelação</option>
-              <option value="Aniversário adulto">Aniversário adulto</option>
-              <option value="Formatura">Formatura</option>
-              <option value="Batizado / confraternização">Batizado / confraternização</option>
-              <option value="Festa Brincante">Festa Brincante</option>
-              <option value="Festa Clássica">Festa Clássica</option>
-              <option value="Festa Exclusiva">Festa Exclusiva</option>
-              <option value="Ainda não sei">Ainda não sei</option>
-            </select>
-          </div>
-          <div>
-            <label class="lbl">Nº de convidados</label>
-            <input name="convidados" type="number" min="1" placeholder="Ex: 40" class="inp" />
-          </div>
-          <div style="grid-column:1/-1;">
-            <label class="lbl">Mensagem</label>
-            <textarea name="mensagem" rows="3" placeholder="Conte o tema, idade do aniversariante, o que imagina..." class="inp" style="resize:vertical;"></textarea>
-          </div>
-          <button type="submit" class="btn-wa"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"></path></svg>Enviar pelo WhatsApp</button>
-          <p style="grid-column:1/-1;margin:0;text-align:center;font:500 13px 'Nunito',sans-serif;color:#9a9098;">Ao enviar, abriremos o WhatsApp com sua mensagem pronta. 💛</p>
-        </div>
-      </form>
+      <div class="orc-form orc-cta">
+        <p class="orc-cta-t">Orçamento rápido pelo WhatsApp</p>
+        <p class="orc-cta-s">Um clique e você já fala com a gente. Conta a data, o número de convidados e o tema da festa que a gente prepara o seu orçamento.</p>
+        <a href={waLink} target="_blank" rel="noopener" class="btn-wa"><svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"></path></svg>Chamar no WhatsApp</a>
+        <p class="orc-cta-n">Atendimento pelo (51) 99135-5903 💛</p>
+      </div>
     </div>
   </div>
 </section>
@@ -859,25 +823,6 @@ const ogImage = SITE + '/uploads/fundo-hero.webp';
     if (e.key === 'Escape' && !lb.hidden) closeLb();
   });
 
-  // Formulário -> WhatsApp
-  const form = document.getElementById('orcForm');
-  form.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const fd = new FormData(form);
-    const v = (k) => (fd.get(k) || '').toString().trim() || '-';
-    const lines = [
-      'Olá! Gostaria de solicitar um orçamento de festa no Pimpão.',
-      '',
-      'Nome: ' + v('nome'),
-      'Telefone: ' + v('telefone'),
-      'Data do evento: ' + v('data'),
-      'Tipo de festa: ' + v('tipo'),
-      'Nº de convidados: ' + v('convidados'),
-      'Mensagem: ' + v('mensagem'),
-    ];
-    const waNum = form.dataset.wa;
-    window.open('https://wa.me/' + waNum + '?text=' + encodeURIComponent(lines.join('\n')), '_blank');
-  });
 </script>
 
 <style is:global>
@@ -1082,6 +1027,11 @@ const ogImage = SITE + '/uploads/fundo-hero.webp';
   .inp:focus { border-color: #56a99b; }
   .btn-wa { grid-column: 1/-1; display: inline-flex; align-items: center; justify-content: center; gap: 10px; padding: 17px; border: none; border-radius: 999px; background: #25D366; color: #fff; font: 800 18px 'Nunito', sans-serif; cursor: pointer; box-shadow: 0 14px 28px -12px rgba(37,211,102,.6); transition: transform .15s; }
   .btn-wa:hover { transform: translateY(-2px); }
+  .orc-cta { display: flex; flex-direction: column; justify-content: center; text-align: center; }
+  .orc-cta-t { margin: 0 0 8px; font-family: 'Baloo 2', cursive; font-weight: 800; font-size: clamp(22px,2.4vw,28px); color: #3a3340; }
+  .orc-cta-s { margin: 0; font: 500 16px/1.5 'Nunito', sans-serif; color: #6b6170; }
+  .orc-cta .btn-wa { display: flex; text-decoration: none; margin: 22px 0 12px; }
+  .orc-cta-n { margin: 0; font: 600 14px 'Nunito', sans-serif; color: #9a9098; }
 
   /* ---- FOOTER ---- */
   .ft { background: #2e2733; color: #e8e2ee; padding: clamp(52px,7vw,80px) 24px 28px; }
