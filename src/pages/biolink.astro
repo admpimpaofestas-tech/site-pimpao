@@ -1,0 +1,141 @@
+---
+// Biolink do Pimpão (link da bio do Instagram). Cliques no WhatsApp viram Lead via <Tracking />.
+import Tracking from "../components/Tracking.astro";
+import Seo from "../components/Seo.astro";
+
+const waNum = '5551991355903';
+const wa = (msg) => 'https://wa.me/' + waNum + '?text=' + encodeURIComponent(msg);
+const linkOrcamento = wa('Olá! Vim pelo link da bio e quero um orçamento para uma festa no Pimpão 🎉');
+const linkFale = wa('Olá, Pimpão! Vim pelo link da bio e queria tirar uma dúvida.');
+const linkSite = '/?utm_source=instagram&utm_medium=biolink&utm_campaign=bio';
+
+const fotos = [
+  { src: '/uploads/pimpao-festas-mascote-pimpao-com-aniversariante.webp', alt: 'Mascote Pimpão com aniversariante' },
+  { src: '/uploads/pimpao-festas-big-jump-crianca-pulando.webp', alt: 'Criança pulando no Big Jump' },
+  { src: '/uploads/pimpao-festas-camarim-pintura-facial-menino.webp', alt: 'Pintura facial no camarim' },
+];
+const waSvg = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M17.5 14.4c-.3-.2-1.7-.8-2-.9-.3-.1-.5-.2-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.2-1.2-.5-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6.1-.1.3-.3.4-.5.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5 0-.1-.7-1.6-.9-2.2-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.7-.7 2-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 2C6.5 2 2 6.5 2 12c0 1.8.5 3.4 1.3 4.9L2 22l5.3-1.4c1.4.8 3 1.2 4.7 1.2 5.5 0 10-4.5 10-10S17.5 2 12 2z"/></svg>';
+---
+
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <Seo title="Pimpão Festas | Links" description="Peça seu orçamento, fale com o Pimpão no WhatsApp ou conheça o site da casa de festas em Cachoeirinha." path="/biolink" noindex={true} preloadHero={false} />
+  <Tracking />
+</head>
+<body>
+  <div class="confete" aria-hidden="true">
+    <i style="--x:8%;--d:0s;--c:#f7b24a"></i><i style="--x:22%;--d:2.4s;--c:#56a99b"></i><i style="--x:38%;--d:1.1s;--c:#ec7a55"></i>
+    <i style="--x:55%;--d:3.2s;--c:#f7b24a"></i><i style="--x:70%;--d:.6s;--c:#56a99b"></i><i style="--x:86%;--d:1.8s;--c:#ec7a55"></i>
+  </div>
+
+  <main class="bl">
+    <header class="bl-capa">
+      <div class="bl-capa-img"></div>
+      <img class="bl-avatar" src="/uploads/pimpao-festas-mascote-pimpao-abraco-crianca.webp" alt="Mascote Pimpão abraçando uma criança" width="132" height="132" />
+    </header>
+
+    <img class="bl-logo" src="/uploads/logo-pimpao.svg" alt="Pimpão Casa de Festas" />
+    <span class="bl-badge"><span class="dot"></span>Casa de festas · Cachoeirinha</span>
+    <h1 class="bl-title">A festa dos sonhos do seu filho começa <span>aqui</span></h1>
+    <p class="bl-sub">Você curte, a gente cuida. Recreação inclusa, buffet e muita diversão.</p>
+
+    <nav class="bl-links">
+      <a href={linkOrcamento} target="_blank" rel="noopener" class="bl-btn bl-btn-main">
+        <span class="bl-ic" set:html={waSvg}></span>
+        <span class="bl-txt"><strong>Orçamentos</strong><small>Receba o seu pelo WhatsApp</small></span>
+        <span class="bl-seta">→</span>
+      </a>
+      <a href={linkFale} target="_blank" rel="noopener" class="bl-btn bl-btn-teal">
+        <span class="bl-ic" set:html={waSvg}></span>
+        <span class="bl-txt"><strong>Fale com o Pimpão</strong><small>Tire dúvidas ou agende uma visita</small></span>
+        <span class="bl-seta">→</span>
+      </a>
+      <a href={linkSite} class="bl-btn bl-btn-light">
+        <span class="bl-ic bl-ic-light"><svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20M12 2a15 15 0 0 1 0 20M12 2a15 15 0 0 0 0 20"/></svg></span>
+        <span class="bl-txt"><strong>Ver o site</strong><small>Estrutura, festas, fotos e depoimentos</small></span>
+        <span class="bl-seta">→</span>
+      </a>
+    </nav>
+
+    <div class="bl-prova">
+      <span class="stars">★★★★★</span>
+      <span>Famílias que já viveram uma festa Pimpão recomendam</span>
+    </div>
+
+    <div class="bl-fotos">
+      {fotos.map((f) => <img src={f.src} alt={f.alt} loading="lazy" width="200" height="200" />)}
+    </div>
+
+    <footer class="bl-foot">Pimpão Casa de Festas · pimpaofestas.com.br</footer>
+  </main>
+
+<style is:global>
+  *, *::before, *::after { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body { min-height: 100vh; background: radial-gradient(120% 60% at 50% 0%, #fdeee7 0%, #fdf8f1 55%) #fdf8f1; font-family: 'Nunito', sans-serif; color: #3a3340; -webkit-font-smoothing: antialiased; overflow-x: hidden; }
+
+  .bl { position: relative; z-index: 1; max-width: 480px; margin: 0 auto; padding: 0 18px 40px; display: flex; flex-direction: column; align-items: center; text-align: center; }
+
+  .bl-capa { position: relative; width: calc(100% + 36px); margin: 0 -18px; }
+  .bl-capa-img { height: 170px; background: url('/uploads/fundo-hero.webp') center 40% / cover; border-radius: 0 0 36px 36px; position: relative; }
+  .bl-capa-img::after { content: ''; position: absolute; inset: 0; border-radius: inherit; background: linear-gradient(180deg, rgba(29,117,103,.15), rgba(58,51,64,.35)); }
+  .bl-avatar { position: absolute; left: 50%; bottom: -62px; transform: translateX(-50%); width: 124px; height: 124px; border-radius: 50%; object-fit: cover; border: 5px solid #fff; box-shadow: 0 0 0 4px #f7b24a, 0 18px 34px -14px rgba(58,51,64,.55); background: #fff; }
+
+  .bl-logo { width: 190px; height: auto; margin: 80px 0 0; }
+  .bl-badge { display: inline-flex; align-items: center; gap: 8px; margin: 14px 0 0; padding: 7px 15px; border-radius: 999px; background: #e9f5f2; color: #1d7567; font: 800 12px/1 'Nunito', sans-serif; letter-spacing: .05em; text-transform: uppercase; }
+  .bl-badge .dot { width: 8px; height: 8px; border-radius: 50%; background: #56a99b; animation: pisca 1.6s ease-in-out infinite; }
+  .bl-title { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: clamp(27px, 7.4vw, 34px); line-height: 1.05; margin: 14px 0 0; max-width: 18ch; }
+  .bl-title span { color: #ec7a55; position: relative; white-space: nowrap; }
+  .bl-title span::after { content: ''; position: absolute; left: -2px; right: -2px; bottom: 2px; height: 9px; background: #f7b24a; opacity: .45; border-radius: 6px; z-index: -1; }
+  .bl-sub { font: 600 16px/1.5 'Nunito', sans-serif; color: #6f6873; margin: 10px 0 0; max-width: 34ch; }
+
+  .bl-links { width: 100%; display: flex; flex-direction: column; gap: 14px; margin: 26px 0 0; }
+  .bl-btn { display: flex; align-items: center; gap: 14px; width: 100%; padding: 15px 18px; border-radius: 22px; text-decoration: none; text-align: left; transition: transform .15s, box-shadow .15s; opacity: 0; animation: sobe .5s ease-out forwards; }
+  .bl-btn:nth-child(1) { animation-delay: .1s; } .bl-btn:nth-child(2) { animation-delay: .22s; } .bl-btn:nth-child(3) { animation-delay: .34s; }
+  .bl-btn:hover { transform: translateY(-2px); }
+  .bl-btn:active { transform: scale(.98); }
+  .bl-ic { flex: none; display: grid; place-items: center; width: 48px; height: 48px; border-radius: 16px; background: rgba(255,255,255,.22); color: #fff; }
+  .bl-txt { flex: 1; display: flex; flex-direction: column; gap: 2px; }
+  .bl-txt strong { font-family: 'Baloo 2', cursive; font-weight: 800; font-size: 21px; line-height: 1.1; }
+  .bl-txt small { font: 600 14px/1.3 'Nunito', sans-serif; opacity: .9; }
+  .bl-seta { flex: none; font: 800 22px 'Nunito', sans-serif; transition: transform .15s; }
+  .bl-btn:hover .bl-seta { transform: translateX(4px); }
+
+  .bl-btn-main { position: relative; overflow: hidden; background: linear-gradient(135deg, #f08a63, #e36a43); color: #fff; padding: 19px 18px; box-shadow: 0 18px 34px -14px rgba(236,122,85,.9); }
+  .bl-btn-main::before { content: ''; position: absolute; top: 0; left: -60%; width: 40%; height: 100%; background: linear-gradient(100deg, transparent, rgba(255,255,255,.35), transparent); transform: skewX(-20deg); animation: brilho 3.2s ease-in-out 1.2s infinite; }
+  .bl-btn-main { animation: sobe .5s ease-out .1s forwards, pulsa 2.6s ease-in-out 1.4s infinite; }
+  .bl-btn-main .bl-txt strong { font-size: 24px; }
+  .bl-btn-teal { background: linear-gradient(135deg, #56a99b, #3f8d80); color: #fff; box-shadow: 0 14px 28px -14px rgba(63,141,128,.85); }
+  .bl-btn-light { background: #fff; color: #3a3340; border: 2px solid #f0e8db; box-shadow: 0 10px 24px -16px rgba(58,51,64,.35); }
+  .bl-btn-light .bl-txt small { color: #6f6873; opacity: 1; }
+  .bl-ic-light { background: #fdf3da; color: #a9802a; }
+
+  .bl-prova { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: 26px 0 0; font: 700 14px/1.4 'Nunito', sans-serif; color: #6f6873; }
+  .bl-prova .stars { color: #f7b24a; font-size: 20px; letter-spacing: 2px; }
+
+  .bl-fotos { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; width: 100%; margin: 18px 0 0; }
+  .bl-fotos img { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: 18px; border: 3px solid #fff; box-shadow: 0 10px 22px -14px rgba(58,51,64,.5); }
+  .bl-fotos img:nth-child(1) { transform: rotate(-3deg); } .bl-fotos img:nth-child(3) { transform: rotate(3deg); }
+
+  .bl-foot { margin: 28px 0 0; font: 600 13px 'Nunito', sans-serif; color: #9a9098; }
+
+  .confete { position: fixed; inset: 0; pointer-events: none; z-index: 0; overflow: hidden; }
+  .confete i { position: absolute; left: var(--x); top: -20px; width: 10px; height: 14px; border-radius: 3px; background: var(--c); opacity: .55; animation: cai 9s linear var(--d) infinite; }
+
+  @keyframes sobe { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+  @keyframes pulsa { 0%, 100% { box-shadow: 0 18px 34px -14px rgba(236,122,85,.9), 0 0 0 0 rgba(236,122,85,.45); } 50% { box-shadow: 0 18px 34px -14px rgba(236,122,85,.9), 0 0 0 9px rgba(236,122,85,0); } }
+  @keyframes brilho { 0% { left: -60%; } 45%, 100% { left: 130%; } }
+  @keyframes pisca { 50% { opacity: .35; } }
+  @keyframes cai { from { transform: translateY(0) rotate(0); } to { transform: translateY(110vh) rotate(540deg); } }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation: none !important; }
+    .bl-btn { opacity: 1; }
+    .confete { display: none; }
+  }
+</style>
+</body>
+</html>
